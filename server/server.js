@@ -25,7 +25,12 @@ mongoose
   .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// Routes
+/* ---------------- ROOT ROUTE ---------------- */
+app.get("/", (req, res) => {
+  res.send("🚴 RideOn Bike Rental API is running successfully");
+});
+
+/* ---------------- API ROUTES ---------------- */
 app.use("/api/auth", authRoutes);
 app.use("/api/bikes", bikeRoutes);
 app.use("/api/bookings", bookingRoutes);
@@ -33,12 +38,15 @@ app.use("/api/payments", paymentRoutes);
 app.use("/api/admin/maintenance", maintenanceRoutes);
 app.use("/api/damage-reports", damageReportRoutes);
 
-// Health check
+/* ---------------- HEALTH CHECK ---------------- */
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", message: "RideOn API is running!" });
+  res.json({
+    status: "ok",
+    message: "RideOn API is running!",
+  });
 });
 
-// Error handling middleware
+/* ---------------- ERROR HANDLING ---------------- */
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
@@ -47,7 +55,9 @@ app.use((err, req, res, next) => {
   });
 });
 
+/* ---------------- SERVER START ---------------- */
 const PORT = process.env.PORT || 5000;
+
 app.listen(PORT, () => {
   console.log(`🚴 RideOn server running on port ${PORT}`);
 });
